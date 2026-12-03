@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets - real API keys live only in .env
+.env
+
+# Generated / local-only
+evaluation/results/
+data/uploads/
+*.tmp
+
+# Editor / tool settings
+.claude/
+.vscode/
+.idea/
