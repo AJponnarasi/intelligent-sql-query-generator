@@ -17,7 +17,22 @@ from nl2sql.loader import SUPPORTED, UploadError, build_database
 from nl2sql.prompts import LANGUAGES
 from nl2sql.voice import TranscriptionError, transcribe
 
-load_dotenv()
+load_dotenv()  # local runs: keys come from .env
+
+
+def load_cloud_secrets() -> None:
+    """On Streamlit Community Cloud, keys are set in the app's Secrets settings (st.secrets).
+    Copy them into environment variables so the rest of the code reads them the same way as .env."""
+    try:
+        secrets = dict(st.secrets)
+    except Exception:  # no secrets.toml locally - that's fine
+        return
+    for name in ("GOOGLE_API_KEY", "GEMINI_MODEL", "GROQ_API_KEY", "GROQ_MODEL", "LLM_PROVIDER"):
+        if name in secrets and not os.getenv(name):
+            os.environ[name] = str(secrets[name])
+
+
+load_cloud_secrets()
 ROOT = Path(__file__).parent
 SAMPLE_DB = ROOT / "data" / "college.db"
 UPLOAD_DIR = ROOT / "data" / "uploads"

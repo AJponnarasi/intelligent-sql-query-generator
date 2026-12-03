@@ -72,6 +72,15 @@ User question ──► Prompt builder ──► LLM (Gemini or ──► Valida
 .\.venv\Scripts\streamlit run app.py
 ```
 
+## Deploy (Streamlit Community Cloud, free)
+
+1. Sign in at https://share.streamlit.io with GitHub.
+2. **Create app** → deploy from GitHub: repo `AJponnarasi/intelligent-sql-query-generator`,
+   branch `main`, main file `app.py`.
+3. **Advanced settings**: Python version **3.12**, and paste your keys into **Secrets**
+   (format in `.streamlit/secrets.toml.example`).
+4. Deploy. Every `git push` to `main` redeploys automatically.
+
 ## Test and evaluate
 
 ```powershell

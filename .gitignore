@@ -3,8 +3,9 @@
 __pycache__/
 *.pyc
 
-# Secrets - real API keys live only in .env
+# Secrets - real API keys live only in .env (local) or Streamlit Cloud secrets
 .env
+.streamlit/secrets.toml
 
 # Generated / local-only
 evaluation/results/
